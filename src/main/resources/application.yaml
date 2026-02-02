@@ -4,7 +4,7 @@ server:
 spring:
   main:
     banner-mode: off
-    web-application-type: none
+#    web-application-type: none
   application:
     name: icpmcp
 
@@ -20,17 +20,20 @@ spring:
           resource: true
           prompt: true
           completion: true
-        version: 0.0.1
+        version: 0.0.2
         request-timeout: 300s
+        sse-message-endpoint: /mcp/sse/message
+        sse-endpoint: /mcp/sse
         protocol-version: "2025-11-25"
-        protocol: streamable
-        stdio: true
+        protocol: STREAMABLE
+        stdio: false
         type: SYNC
 
 logging:
   level:
     org.springframework.ai.mcp: DEBUG
     org.springframework.ai.mcp.server: TRACE
+    org.springframework.web: TRACE
   # for STDIO = true
 #  pattern:
 #    console:
